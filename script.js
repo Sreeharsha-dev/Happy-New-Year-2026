@@ -15,6 +15,22 @@ const btnIgnite = document.getElementById('btn-ignite');
 const btnSeal = document.getElementById('btn-seal');
 const btnRestart = document.getElementById('btn-restart');
 
+// Ignite & Charge Elements
+const chargeFill = document.getElementById('charge-fill');
+const chargeFeedback = document.getElementById('charge-feedback');
+let isCharging = false;
+let chargeLevel = 0;
+let chargeInterval;
+
+// Typing Challenge Elements
+const btnStartWish = document.getElementById('btn-start-wish');
+const btnSubmitWish = document.getElementById('btn-submit-wish');
+const wishInput = document.getElementById('wish-input');
+const wishTimerEl = document.getElementById('wish-timer');
+const wishStatus = document.getElementById('wish-status');
+let wishTimerInterval;
+let timeLeft = 15;
+
 // Countdown elements
 const daysEl = document.getElementById('days');
 const hoursEl = document.getElementById('hours');
@@ -26,6 +42,7 @@ let currentPage = 0;
 let fireworksActive = false;
 let fireworks = [];
 let particles = [];
+let recipientName = "Friend";
 
 // Set canvas size
 function resizeCanvas() {
@@ -71,13 +88,148 @@ btnNextMessages.addEventListener('click', () => {
     startCountdown();
 });
 
-btnIgnite.addEventListener('click', () => {
-    showPage(6);
-    intensifyFireworks();
+// Ignite Button - Hold to Charge Logic
+function startCharging(e) {
+    e.preventDefault(); // Prevent text selection/scrolling
+    if (isCharging) return;
+
+    isCharging = true;
+    chargeLevel = 0;
+    chargeFill.style.width = '0%';
+    chargeFill.style.background = 'linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77)';
+    chargeFeedback.textContent = "Charging...";
+    chargeFeedback.className = "charge-feedback";
+
+    chargeInterval = setInterval(() => {
+        chargeLevel += 2; // Charge speed
+        if (chargeLevel > 100) chargeLevel = 100;
+
+        chargeFill.style.width = `${chargeLevel}%`;
+
+        // Visual feedback based on level
+        if (chargeLevel > 85) {
+            chargeFill.style.background = '#ff0000'; // Danger zone
+            chargeFeedback.textContent = "TOO MUCH!";
+            chargeFeedback.style.color = "#ff6b6b";
+        } else if (chargeLevel > 70) {
+            chargeFill.style.background = '#6bcb77'; // Perfect zone
+            chargeFeedback.textContent = "PERFECT!";
+            chargeFeedback.style.color = "#6bcb77";
+        } else if (chargeLevel > 30) {
+            chargeFeedback.textContent = "Good...";
+            chargeFeedback.style.color = "#ffd93d";
+        }
+
+    }, 30);
+}
+
+function stopCharging(e) {
+    e.preventDefault();
+    if (!isCharging) return;
+
+    isCharging = false;
+    clearInterval(chargeInterval);
+
+    // Evaluate Charge
+    if (chargeLevel > 85) {
+        // Overcharged
+        chargeFeedback.textContent = "OVERLOAD! 💥 Try again!";
+        chargeFeedback.className = "charge-feedback shake";
+        createExplosion(window.innerWidth / 2, window.innerHeight / 2, 'red');
+        setTimeout(() => {
+            chargeFill.style.width = '0%';
+            chargeFeedback.textContent = "";
+        }, 1500);
+    } else if (chargeLevel >= 70) {
+        // Perfect
+        chargeFeedback.textContent = "PERFECT IGNITION! 🚀";
+        intensifyFireworks();
+        launchConfetti();
+        setTimeout(() => {
+            showPage(6); // Go to Typing Challenge (Page 6.5 in HTML structure, index 6 in JS logic if we count correctly)
+            // Wait, let's check page indices.
+            // 0: Landing, 1: Greeting, 2: Goals, 3: Music, 4: Messages, 5: Countdown, 6: Wish, 7: Note, 8: Final
+        }, 1000);
+    } else if (chargeLevel >= 30) {
+        // Good
+        chargeFeedback.textContent = "Ignition Successful! ✨";
+        launchFirework();
+        setTimeout(() => {
+            showPage(6); // Go to Typing Challenge
+        }, 1000);
+    } else {
+        // Too Weak
+        chargeFeedback.textContent = "Too weak... Hold longer! 🔋";
+        setTimeout(() => {
+            chargeFill.style.width = '0%';
+            chargeFeedback.textContent = "";
+        }, 1500);
+    }
+}
+
+btnIgnite.addEventListener('mousedown', startCharging);
+btnIgnite.addEventListener('touchstart', startCharging);
+btnIgnite.addEventListener('mouseup', stopCharging);
+btnIgnite.addEventListener('mouseleave', stopCharging);
+btnIgnite.addEventListener('touchend', stopCharging);
+
+// Typing Challenge Logic
+btnStartWish.addEventListener('click', () => {
+    btnStartWish.style.display = 'none';
+    wishInput.disabled = false;
+    wishInput.focus();
+    btnSubmitWish.style.display = 'inline-block';
+    timeLeft = 15;
+    wishTimerEl.textContent = timeLeft;
+    wishStatus.textContent = "Go! Type your wish!";
+
+    wishTimerInterval = setInterval(() => {
+        timeLeft--;
+        wishTimerEl.textContent = timeLeft;
+
+        if (timeLeft <= 5) {
+            wishTimerEl.style.color = '#ff0000';
+            wishTimerEl.classList.add('pulse-red');
+        }
+
+        if (timeLeft <= 0) {
+            clearInterval(wishTimerInterval);
+            checkWish();
+        }
+    }, 1000);
 });
 
+btnSubmitWish.addEventListener('click', () => {
+    clearInterval(wishTimerInterval);
+    checkWish();
+});
+
+function checkWish() {
+    if (wishInput.value.trim().length > 3) {
+        wishStatus.textContent = "Wish Locked In! 🌟";
+        wishInput.disabled = true;
+        launchConfetti();
+        setTimeout(() => {
+            showPage(7); // Go to Personal Note
+        }, 1500);
+    } else {
+        wishStatus.textContent = "Too short! Type a real wish! 📝";
+        wishInput.classList.add('shake');
+        setTimeout(() => wishInput.classList.remove('shake'), 500);
+        // Reset to try again
+        setTimeout(() => {
+            btnStartWish.style.display = 'inline-block';
+            btnSubmitWish.style.display = 'none';
+            wishInput.disabled = true;
+            wishTimerEl.textContent = "15";
+            wishTimerEl.style.color = "#ff6b6b";
+            wishTimerEl.classList.remove('pulse-red');
+        }, 1500);
+    }
+}
+
 btnSeal.addEventListener('click', () => {
-    showPage(7);
+    showPage(8); // Final page
     launchConfetti();
     intensifyFireworks();
     stopSpotify();
@@ -88,6 +240,14 @@ btnRestart.addEventListener('click', () => {
     stopFireworks();
     clearConfetti();
     resetSpotify();
+    // Reset interactive states
+    chargeFill.style.width = '0%';
+    chargeFeedback.textContent = "";
+    wishInput.value = "";
+    wishInput.disabled = true;
+    btnStartWish.style.display = 'inline-block';
+    btnSubmitWish.style.display = 'none';
+    wishStatus.textContent = "";
 });
 
 // ===== Particle System (Snow/Stars) =====
@@ -211,13 +371,26 @@ const fireworkColors = [
     'rgba(255, 99, 71, 1)'      // Tomato
 ];
 
-function launchFirework() {
-    const x = Math.random() * fireworksCanvas.width;
+function launchFirework(targetX, targetY) {
+    const x = targetX || Math.random() * fireworksCanvas.width;
     const y = fireworksCanvas.height;
-    const targetY = Math.random() * (fireworksCanvas.height * 0.5) + fireworksCanvas.height * 0.1;
+    const tY = targetY || Math.random() * (fireworksCanvas.height * 0.5) + fireworksCanvas.height * 0.1;
     const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
-    fireworks.push(new Firework(x, y, targetY, color));
+    fireworks.push(new Firework(x, y, tY, color));
 }
+
+function createExplosion(x, y, color) {
+    // Immediate explosion for feedback
+    const fw = new Firework(x, y, y, color || 'rgba(255,255,255,1)');
+    fw.exploded = true;
+    fw.explode();
+    fireworks.push(fw);
+}
+
+// Smart Fireworks: Click to launch
+fireworksCanvas.addEventListener('mousedown', (e) => {
+    launchFirework(e.clientX, e.clientY);
+});
 
 let fireworkInterval;
 let intensiveFireworkInterval;
@@ -375,7 +548,8 @@ function getNameFromURL() {
     const urlParams = new URLSearchParams(window.location.search);
     const name = urlParams.get('name');
     if (name) {
-        document.getElementById('recipient-name').textContent = decodeURIComponent(name);
+        recipientName = decodeURIComponent(name);
+        document.getElementById('recipient-name').textContent = recipientName;
     }
 }
 getNameFromURL();
@@ -383,8 +557,10 @@ getNameFromURL();
 // ===== Keyboard Navigation =====
 document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') {
-        const buttons = [btnStart, btnContinue1, btnLetsGo, btnNextMusic, btnNextMessages, btnIgnite, btnSeal];
-        if (currentPage < buttons.length) {
+        // Updated buttons array for new flow
+        const buttons = [btnStart, btnContinue1, btnLetsGo, btnNextMusic, btnNextMessages, null, null, btnSeal];
+        // Note: Ignite and Wish pages require interaction, so we skip auto-nav for them or handle carefully
+        if (currentPage < buttons.length && buttons[currentPage]) {
             buttons[currentPage].click();
         }
     }
@@ -410,8 +586,8 @@ function handleSwipe() {
     if (Math.abs(diff) > swipeThreshold) {
         if (diff > 0) {
             // Swipe left - go to next page
-            const buttons = [btnStart, btnContinue1, btnLetsGo, btnNextMusic, btnNextMessages, btnIgnite, btnSeal];
-            if (currentPage < buttons.length) {
+            const buttons = [btnStart, btnContinue1, btnLetsGo, btnNextMusic, btnNextMessages, null, null, btnSeal];
+            if (currentPage < buttons.length && buttons[currentPage]) {
                 buttons[currentPage].click();
             }
         }
@@ -419,9 +595,10 @@ function handleSwipe() {
 }
 
 // ===== Easter Egg: Double click for extra fireworks =====
-document.addEventListener('dblclick', () => {
+document.addEventListener('dblclick', (e) => {
+    // Launch at click position
     for (let i = 0; i < 5; i++) {
-        setTimeout(() => launchFirework(), i * 100);
+        setTimeout(() => launchFirework(e.clientX, e.clientY), i * 100);
     }
 });
 

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&family=Montserrat:wght@800;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -226,9 +226,42 @@
                 </div>
             </div>
             <p class="countdown-message">Until the magic begins!</p>
-            <button class="btn btn-glow btn-ignite" id="btn-ignite">
-                <span>🔥 Ignite the Spark 🔥</span>
-            </button>
+
+            <!-- Hold-to-Charge Ignite Button -->
+            <div class="ignite-container">
+                <p class="ignite-instruction">Hold the button to charge... release at the perfect moment! 🎯</p>
+                <div class="charge-meter">
+                    <div class="charge-fill" id="charge-fill"></div>
+                    <div class="charge-zones">
+                        <span class="zone zone-weak">Weak</span>
+                        <span class="zone zone-good">Good</span>
+                        <span class="zone zone-perfect">PERFECT</span>
+                        <span class="zone zone-overcharge">Too Much!</span>
+                    </div>
+                </div>
+                <button class="btn btn-glow btn-ignite" id="btn-ignite">
+                    <span>🔥 HOLD TO IGNITE 🔥</span>
+                </button>
+                <p class="charge-feedback" id="charge-feedback"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 6.5: Typing Challenge -->
+    <section id="page-wish" class="page">
+        <div class="content-wrapper">
+            <h2 class="section-title">✨ Make Your Wish ✨</h2>
+            <p class="section-subtitle">Type your New Year wish in 15 seconds to unlock the final message!</p>
+            <div class="wish-container">
+                <div class="wish-timer">
+                    <span class="timer-value" id="wish-timer">15</span>
+                    <span class="timer-label">seconds</span>
+                </div>
+                <textarea id="wish-input" class="wish-input" placeholder="Type your wish here..." disabled></textarea>
+                <button class="btn btn-primary" id="btn-start-wish">Start Typing Challenge! ⏱️</button>
+                <button class="btn btn-primary" id="btn-submit-wish" style="display: none;">Submit Wish 🌟</button>
+                <p class="wish-status" id="wish-status"></p>
+            </div>
         </div>
     </section>
 
