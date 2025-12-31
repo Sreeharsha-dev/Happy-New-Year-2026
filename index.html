@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Specially For You!!!</title>
+    <meta name="description" content="A special New Year greeting just for you!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Particle Background -->
+    <div id="particles-container"></div>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Audio for celebration -->
+    <audio id="celebration-audio" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/2515/2515-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Page 1: Landing -->
+    <section id="page-landing" class="page active">
+        <div class="content-wrapper">
+            <div class="envelope-animation">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="heart">💝</div>
+                    </div>
+                </div>
+            </div>
+            <h1 class="landing-title">Something Special Awaits...</h1>
+            <p class="landing-subtitle">A message crafted just for you</p>
+            <button class="btn btn-glow" id="btn-start">
+                <span>See what I made for you</span>
+                <div class="btn-sparkle"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 2: Greeting -->
+    <section id="page-greeting" class="page">
+        <div class="content-wrapper">
+            <h1 class="greeting-title">
+                <span class="line1">HAPPY NEW YEAR</span>
+                <span class="line2">TO YOU</span>
+                <span class="name highlight" id="recipient-name">Friend</span>
+                <span class="exclaim">!</span>
+            </h1>
+            <p class="greeting-message">Thanks for being an amazing friend in 2025! Here's to more adventures, laughs,
+                and unforgettable memories in 2026!</p>
+            <p class="sub-message">I made something special just for you... 💫</p>
+            <button class="btn btn-primary" id="btn-continue-1">CONTINUE</button>
+        </div>
+    </section>
+
+    <!-- Page 3: Goals -->
+    <section id="page-goals" class="page">
+        <div class="content-wrapper">
+            <h2 class="section-title">✨ Our Friendship Goals 2026 ✨</h2>
+            <p class="section-subtitle">Things we're gonna crush together this year!</p>
+            <div class="goals-grid">
+                <div class="goal-card" style="--card-color: #ff6b6b;">
+                    <div class="goal-icon">🎢</div>
+                    <h3>More Adventures</h3>
+                    <p>Road trips, spontaneous plans & crazy stories</p>
+                </div>
+                <div class="goal-card" style="--card-color: #4ecdc4;">
+                    <div class="goal-icon">😂</div>
+                    <h3>Laugh Till We Cry</h3>
+                    <p>More inside jokes & embarrassing moments</p>
+                </div>
+                <div class="goal-card" style="--card-color: #ffe66d;">
+                    <div class="goal-icon">🍕</div>
+                    <h3>Food Dates</h3>
+                    <p>Try new restaurants & midnight snacks</p>
+                </div>
+                <div class="goal-card" style="--card-color: #95e1d3;">
+                    <div class="goal-icon">🎬</div>
+                    <h3>Movie Marathons</h3>
+                    <p>Binge sessions with endless snacks</p>
+                </div>
+                <div class="goal-card" style="--card-color: #dda0dd;">
+                    <div class="goal-icon">🤝</div>
+                    <h3>Always There</h3>
+                    <p>Through thick & thin, no matter what</p>
+                </div>
+                <div class="goal-card" style="--card-color: #87ceeb;">
+                    <div class="goal-icon">📸</div>
+                    <h3>More Memories</h3>
+                    <p>Photos, videos & moments to cherish</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="btn-letsgo">LET'S GO! 🚀</button>
+        </div>
+    </section>
+
+    <!-- Page 4: Music -->
+    <section id="page-music" class="page">
+        <div class="content-wrapper">
+            <h2 class="section-title">🎶 Dedicated To You 🎶</h2>
+            <p class="section-subtitle">Songs That Match Your Vibes</p>
+            <div class="music-container">
+                <div class="spotify-embed">
+                    <iframe style="border-radius:12px"
+                        src="https://open.spotify.com/embed/playlist/37i9dQZF1DWTt3gMo0DLxA?utm_source=generator&theme=0"
+                        width="100%" height="380" frameBorder="0" allowfullscreen=""
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <p class="music-note">Hit play and let the vibes take over! 🎧</p>
+            </div>
+            <button class="btn btn-primary" id="btn-next-music">Next ➡️</button>
+        </div>
+    </section>
+
+    <!-- Page 5: Messages (Flip Cards) -->
+    <section id="page-messages" class="page">
+        <div class="content-wrapper">
+            <h2 class="section-title">💝 Why You're The Best Friend Ever ✨</h2>
+            <p class="section-subtitle">Tap the cards to see what I think of you!</p>
+            <div class="flip-cards-container">
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-number">1</span>
+                            <span class="tap-text">Tap to reveal</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>You're the friend everyone wishes they had! 🌟</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-number">2</span>
+                            <span class="tap-text">Tap to reveal</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Our conversations are the best therapy! 😂</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-number">3</span>
+                            <span class="tap-text">Tap to reveal</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>You make even boring days feel like adventures! 🎢</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-number">4</span>
+                            <span class="tap-text">Tap to reveal</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Thanks for putting up with my craziness! 🤪</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-number">5</span>
+                            <span class="tap-text">Tap to reveal</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>You're stuck with me forever, no escaping! 😈</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-number">6</span>
+                            <span class="tap-text">Tap to reveal</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Cheers to more memories & madness in 2026! 🥳</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="btn-next-messages">Next 🌟</button>
+        </div>
+    </section>
+
+    <!-- Page 6: Countdown -->
+    <section id="page-countdown" class="page">
+        <div class="content-wrapper">
+            <h2 class="section-title">🎆 Ready for 2026? 🎆</h2>
+            <div class="countdown-container">
+                <div class="countdown-box">
+                    <span class="countdown-value" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+            <p class="countdown-message">Until the magic begins!</p>
+            <button class="btn btn-glow btn-ignite" id="btn-ignite">
+                <span>🔥 Ignite the Spark 🔥</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 7: Personal Note -->
+    <section id="page-note" class="page">
+        <div class="content-wrapper">
+            <div class="note-container">
+                <div class="note-header">
+                    <span class="note-icon">📝</span>
+                    <h2>One Last Note...</h2>
+                </div>
+                <div class="note-content">
+                    <p>Hey Best Friend! 👋</p>
+                    <p>Real talk you're one of the most important people in my life. I don't say it enough, but having
+                        you as a friend is literally the best thing ever.</p>
+                    <p>Thank you for all the late-night talks, the random hangouts, the stupid jokes, and for always
+                        being there when I needed someone. You get me like no one else does!</p>
+                    <p>This year, let's make it even crazier more trips, more laughs, more memories that we'll be
+                        talking about when we're old! 🎉</p>
+                    <p>Here's to 2026 being OUR year! Let's absolutely crush it together! 💪</p>
+                    <p class="note-signature">Your forever friend ❤️</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="btn-seal">Seal It ✉️</button>
+        </div>
+    </section>
+
+    <!-- Page 8: Final -->
+    <section id="page-final" class="page">
+        <div class="content-wrapper final-content">
+            <div class="sealed-envelope">
+                <div class="seal">💝</div>
+            </div>
+            <h1 class="final-title">
+                <span class="sealed-text">Sealed ✉️</span>
+                <span class="happy-ny">Happy New Year!</span>
+            </h1>
+            <p class="final-message">May 2026 bring you infinite happiness and success!</p>
+            <div class="celebration-emojis">
+                🎊 🎉 ✨ 🥳 🎆 🎇 🌟 🎊
+            </div>
+            <button class="btn btn-secondary" id="btn-restart">✨ Restart the Journey ✨</button>
+        </div>
+    </section>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
